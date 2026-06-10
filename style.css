@@ -1,0 +1,31 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0; padding: 20px; color: #333;
+}
+.container {
+    max-width: 1000px; margin: 0 auto;
+    background: #fff; padding: 30px;
+    border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+h1, h2, h3 { color: #2c3e50; }
+.nav-links { display: flex; gap: 15px; margin-bottom: 30px; }
+.btn {
+    display: inline-block; padding: 10px 20px;
+    background: #3498db; color: white;
+    text-decoration: none; border-radius: 5px; border: none; cursor: pointer;
+}
+.btn-logout { background: #e74c3c; float: right; }
+form { background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.form-group input, .form-group select {
+    width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px;
+}
+table {
+    width: 100%; border-collapse: collapse; margin-top: 20px; background: white;
+}
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+th { background-color: #34495e; color: white; }
+.low-attendance { color: #e74c3c; font-weight: bold; background-color: #fce8e6; }
+.good-attendance { color: #27ae60; font-weight: bold; }
