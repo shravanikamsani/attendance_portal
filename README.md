@@ -1,53 +1,43 @@
-# 📊 Responsive Attendance Management Portal
+# 📊 Attendance Management Portal
 
-A secure, responsive web-based Attendance Management Portal built with PHP, MySQL, and Tailwind CSS. It features a cryptographic login system, specialized admin and faculty dashboards, and an interactive 6-hour student attendance timetable matrix.
+A responsive, web-based Attendance Management Portal designed to streamline tracking across academic sessions. The platform provides a secure, role-based environment tailored for administrators, professors, and students alike.
+
+🔗 **[Live Demo](https://attendanceportal.infinityfreeapp.com)** 
+---
+
+## 💡 Overview
+
+This project provides an efficient digital solution to replace traditional paper roll-calls. It features custom dashboards for three distinct user roles, ensuring smooth communication and data consistency:
+
+* **Admin Dashboard:** Used to securely register students and professors, manage branch distributions, and view overall academic records.
+* **Professor Dashboard:** Features an interactive 6-hour timetable matrix. Selecting a class cohort dynamically checks the database—automatically pre-loading previously saved records for quick editing or instantly loading a clean checklist for new tracking sessions.
+* **Student Dashboard:** A simple, real-time interface showing personal daily tracking lists, presence/absence metrics, and an aggregated total attendance percentage indicator.
 
 ---
 
-## 🚀 Features
+## 🛠️ Main Features
 
-### 🔐 Security & Architecture
-* **Cryptographic Passwords:** Secure login utilizing PHP’s native `password_hash()` and `password_verify()` (BCRYPT engine) to completely mask user credentials in `phpMyAdmin`.
-* **Relational Integrity:** Implements optimized relational database connections indexing integer-based Primary/Foreign key constraints (`users.id` ➔ `attendance.student_id`).
-
-### 👨‍💻 Role-Based Dashboards
-* **Admin Control Center:** Manage university branches, add new users seamlessly, and filter multi-layered academic logs.
-* **Faculty Dashboard:** Live 6-hour timetable slot monitoring. Select a specific branch, year (1-4), date, and hour to **pre-load previously saved records** for editing or instantly track a fresh roster entry session.
-* **Student Hub:** View a personalized grid summary displaying daily tracking records and real-time total attendance percentage stats.
+* **Role-Based Access Control:** A centralized login screen that routes users directly to their designated workspace environment.
+* **Dynamic 6-Hour Grid:** Tailored specifically to track daily university lecture hours seamlessly.
+* **Data Security:** Secure password protections that keep user credentials fully masked inside the system.
+* **Fully Responsive UI:** Built with clean layout styles ensuring usability across mobile devices, tablets, and desktops.
 
 ---
 
-## 🛠️ Tech Stack
+## 🚀 Tech Stack Overview
 
-* **Backend:** PHP (OOP & Procedural Scripting Architecture)
-* **Database:** MySQL
-* **Frontend UI:** Tailwind CSS & Responsive HTML5 Components
-* **Deployment Context:** Production-configured for Apache web environments (e.g., InfinityFree / XAMPP)
+* **Backend & Server Logic:** PHP
+* **Database Management:** MySQL
+* **Frontend Design:** Tailwind CSS & Responsive HTML5 Components
 
 ---
 
-## 📂 Database Schema Structure
+## 💻 Local Setup Installation
 
-Run the following queries or import your SQL layout inside phpMyAdmin to structure the engine:
-
-```sql
--- 1. Create Users Table
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(100) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    role ENUM('admin', 'professor', 'student') NOT NULL,
-    name VARCHAR(150) NOT NULL,
-    branch VARCHAR(100) NULL,
-    year INT NULL CHECK (year BETWEEN 1 AND 4)
-);
-
--- 2. Create Attendance Table
-CREATE TABLE attendance (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    student_id INT NOT NULL,
-    date DATE NOT NULL,
-    hour VARCHAR(50) NOT NULL,
-    status ENUM('Present', 'Absent') NOT NULL,
-    FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE
-);
+1. Clone or download the repository files into your local XAMPP environment:
+   ```bash
+   C:\xampp\htdocs\attendance_portal\
+2. Activate the Apache and MySQL modules using the XAMPP Control Panel.
+3. Access http://localhost/phpmyadmin, create a new database called attendance_portal, and import your project's .sql file.
+4. Open your local browser and launch the application:
+http://localhost/attendance_portal/index.php
