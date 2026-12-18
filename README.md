@@ -2,7 +2,6 @@
 
 A responsive, web-based Attendance Management Portal designed to streamline tracking across academic sessions. The platform provides a secure, role-based environment tailored for administrators, professors, and students alike.
 
-🔗 **[Live Demo](https://attendanceportal.infinityfreeapp.com)** 
 ---
 
 ## 💡 Overview
